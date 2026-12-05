@@ -32,7 +32,7 @@ Boilerplate REST API monolitik Go yang rapi, siap dipakai ulang, dengan:
 
 | Area | Pilihan |
 |---|---|
-| Go | versi terbaru (1.25+) |
+| Go | 1.26 (`go.mod`: `go 1.26.0`) |
 | Router | `github.com/go-chi/chi/v5` + `net/http` murni |
 | DB | PostgreSQL 16 via `pgxpool` |
 | Query | `sqlc` — SQL di `queries/*.sql`, generate ke `internal/generated/db` |
