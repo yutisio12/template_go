@@ -15,7 +15,7 @@ Perubahan schema (tabel/kolom/index/constraint/seed) atau perubahan query yang d
 2. Tulis `UP` dan `DOWN`. `DOWN` harus benar-benar membalik `UP`. Migrasi bersifat **forward-only**: jangan pernah mengubah file yang sudah ter-apply.
 3. Hindari perubahan destruktif (DROP TABLE/COLUMN, TRUNCATE, UPDATE massal) tanpa konfirmasi user. Kalau terpaksa, jelaskan dampaknya dulu.
 4. Tulis/update query di `queries/<module>.sql`:
-   - pakai named parameter sqlc (`:id`, `:email`), bukan `$1`;
+   - pakai named parameter sqlc `sqlc.arg(id)`, `sqlc.arg(email)`, **bukan** `$1` dan bukan `:id` (parser sqlc menolak `:name` pada engine postgresql);
    - nama query jelas: `GetUserByID`, `ListUsers`, `CreateUser`, `UpdateUser`, `DeleteUser`;
    - kolom yang di-`SELECT` eksplisit, hindari `SELECT *`.
 5. Sesuaikan `sqlc.yaml` hanya kalau menambah paket query baru.
@@ -59,13 +59,14 @@ CREATE INDEX idx_articles_author_id ON articles(author_id);
 -- name: GetArticle :one
 SELECT id, author_id, title, content, created_at, updated_at
 FROM articles
-WHERE id = $1; -- ganti ke :id bila memakai named param sqlc
+WHERE id = sqlc.arg(id);
 
 -- name: ListArticles :many
 SELECT id, author_id, title, content, created_at, updated_at
 FROM articles
 ORDER BY created_at DESC
-LIMIT sqlc.arg(limit) OFFSET sqlc.arg(offset);
+LIMIT sqlc.arg(page_limit) OFFSET sqlc.arg(page_offset);
 ```
 
-> Perhatikan gaya named parameter yang dipakai project (`sqlc.arg(...)` atau `:name`).Ikuti gaya yang sudah ada di `queries/*.sql`.
+> Hindari nama argumen yang merupakan keyword SQL (`limit`, `offset`, `order`). Pakai `page_limit`, `page_offset`, dll.
+> Setelah mengubah query, jalankan `.bin/sqlc generate` dan pastikan `internal/generated/db` hanya berisi hasil generate.
