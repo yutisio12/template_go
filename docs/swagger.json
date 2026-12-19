@@ -1,0 +1,31 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Boilerplate REST API monolitik Go.",
+        "title": "Template Go API",
+        "contact": {},
+        "version": "0.1.0"
+    },
+    "basePath": "/api/v1",
+    "paths": {},
+    "securityDefinitions": {
+        "CSRF": {
+            "description": "CSRF double-submit token; wajib untuk POST/PUT/PATCH/DELETE",
+            "type": "apiKey",
+            "name": "X-CSRF-Token",
+            "in": "header"
+        },
+        "CookieAccess": {
+            "description": "JWT access token (HttpOnly cookie)",
+            "type": "apiKey",
+            "name": "access_token",
+            "in": "cookie"
+        },
+        "CookieRefresh": {
+            "description": "JWT refresh token (HttpOnly cookie)",
+            "type": "apiKey",
+            "name": "refresh_token",
+            "in": "cookie"
+        }
+    }
+}

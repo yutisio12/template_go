@@ -1,0 +1,24 @@
+basePath: /api/v1
+info:
+  contact: {}
+  description: Boilerplate REST API monolitik Go.
+  title: Template Go API
+  version: 0.1.0
+paths: {}
+securityDefinitions:
+  CSRF:
+    description: CSRF double-submit token; wajib untuk POST/PUT/PATCH/DELETE
+    in: header
+    name: X-CSRF-Token
+    type: apiKey
+  CookieAccess:
+    description: JWT access token (HttpOnly cookie)
+    in: cookie
+    name: access_token
+    type: apiKey
+  CookieRefresh:
+    description: JWT refresh token (HttpOnly cookie)
+    in: cookie
+    name: refresh_token
+    type: apiKey
+swagger: "2.0"
