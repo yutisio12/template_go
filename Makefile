@@ -49,8 +49,8 @@ migrate-down: ## Rollback 1 migrasi terakhir
 migration: ## Buat file migrasi baru: make migration name=nama_migrasi
 	$(MIGRATE) create -ext sql -dir migrations -seq $(name)
 
-swagger: ## Generate dokumentasi Swagger
-	$(SWAG) init --generalInfo cmd/api/main.go --output docs --parseDependency
+swagger: ## Generate dokumentasi Swagger (spec JSON/YAML)
+	$(SWAG) init --generalInfo cmd/api/main.go --output docs --parseDependency --outputTypes json,yaml
 
 docker-up: ## Jalankan Postgres (+ Redis dengan profile redis)
 	docker compose --profile redis up -d
